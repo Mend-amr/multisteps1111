@@ -6,7 +6,11 @@ import {
   validateStepTwo,
   validateStepThree,
 } from "@/utils/validators";
-import { saveFormValues, retrieveFormValues } from "@/utils/localStorage";
+import {
+  saveFormValues,
+  retrieveFormValues,
+  deleteFormValues,
+} from "@/utils/localStorage";
 import { PrivateInfo } from "@/components/steps/Index";
 import { ContactInfo } from "@/components/steps/ContactInfo";
 import { ProfileImage } from "@/components/steps/Index";
@@ -37,8 +41,9 @@ const Home = () => {
 
     saveFormValues(formValues, step + 1);
 
-    if (step === max - 1) {
-      console.log("SUBMIT DATA:", formValues);
+    if (step === 2) {
+      handleClick();
+      deleteFormValues();
     } else {
       handleClick();
     }

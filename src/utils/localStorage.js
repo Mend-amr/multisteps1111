@@ -7,3 +7,6 @@ export const retrieveFormValues = () => {
 
   return allSteps;
 };
+export const deleteFormValues = () => {
+  localStorage.removeItem("formStep");
+};
